@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ульяна Пунтус – маникюр</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💅</text></svg>" />
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #f3ede8;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
+            color: #3d2c1e;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #fffcf9;
+            border-radius: 40px;
+            padding: 40px 30px;
+            box-shadow: 0 8px 30px rgba(90, 60, 40, 0.12);
+        }
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4rem;
+            text-align: center;
+            color: #5c3e2e;
+            letter-spacing: 2px;
+            word-break: break-word;
+            margin-bottom: 0;
+            font-weight: 400;
+        }
+        .subhead {
+            text-align: center;
+            font-weight: 300;
+            font-size: 1.4rem;
+            color: #7f5c45;
+            margin-top: -5px;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+        .photo-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: #e1d3c9;
+            margin: 0 auto 25px;
+            overflow: hidden;
+            border: 5px solid #d6c0b0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .photo-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .about-text {
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto 35px;
+            font-weight: 300;
+            font-size: 1.2rem;
+            background: #f7f0ea;
+            padding: 18px 25px;
+            border-radius: 60px;
+            box-shadow: inset 0 1px 4px rgba(0,0,0,0.03);
+        }
+        .services {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+        .service-btn {
+            background: #f1e6de;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 60px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            color: #4d3425;
+            box-shadow: 0 3px 8px rgba(100, 70, 50, 0.10);
+            cursor: pointer;
+            transition: 0.2s;
+            letter-spacing: 0.5px;
+            border: 1px solid #dccfc5;
+        }
+        .service-btn:hover {
+            background: #ddd0c4;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(100, 70, 50, 0.15);
+        }
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        .filter-btn {
+            background: transparent;
+            border: 2px solid #d6c0b0;
+            color: #4d3425;
+            padding: 10px 22px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: 0.2s;
+            background: #fffcf9;
+        }
+        .filter-btn.active {
+            background: #d6c0b0;
+            color: white;
+        }
+        .gallery-title {
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: #5c3e2e;
+            text-align: center;
+            margin: 20px 0 20px;
+        }
+        /* Галерея будет загружена из gallery.html */
+        #galleryContainer {
+            min-height: 200px;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-bottom: 20px;
+        }
+        .gallery-item {
+            background: #efe5dd;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(80, 50, 30, 0.08);
+            transition: 0.2s;
+            cursor: pointer;
+        }
+        .gallery-item:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 20px rgba(80, 50, 30, 0.15);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+        .gallery-item img:not(:first-child) {
+            display: none;
+        }
+        .gallery-item .label {
+            text-align: center;
+            padding: 12px 0;
+            font-weight: 700;
+            color: #4d3425;
+            background: #faf5f0;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+        }
+        .contact {
+            background: #f1e6de;
+            padding: 30px 20px;
+            border-radius: 40px;
+            margin-top: 40px;
+            text-align: center;
+        }
+        .contact p {
+            font-weight: 300;
+            font-size: 1.2rem;
+        }
+        .contact a {
+            color: #7f5c45;
+            font-weight: 700;
+            text-decoration: none;
+            border-bottom: 2px solid #d6c0b0;
+            padding-bottom: 2px;
+            transition: 0.2s;
+        }
+        .contact a:hover {
+            color: #b48b72;
+            border-bottom-color: #b48b72;
+        }
+        .social {
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #7f5c45;
+        }
+        /* Модальные окна */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(40, 25, 15, 0.92);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 20px;
+        }
+        .modal.active {
+            display: flex;
+        }
+        .modal img {
+            max-width: 95%;
+            max-height: 80vh;
+            object-fit: contain;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+            transition: 0.3s;
+        }
+        .modal .close {
+            position: absolute;
+            top: 25px;
+            right: 35px;
+            font-size: 2.8rem;
+            color: #fff;
+            cursor: pointer;
+            font-weight: 300;
+            transition: 0.2s;
+        }
+        .modal .close:hover {
+            color: #d6c0b0;
+            transform: rotate(90deg);
+        }
+        .modal .nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 3rem;
+            color: #fff;
+            cursor: pointer;
+            user-select: none;
+            padding: 20px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 50%;
+            transition: 0.2s;
+        }
+        .modal .nav:hover {
+            background: rgba(255,255,255,0.15);
+        }
+        .nav-left { left: 20px; }
+        .nav-right { right: 20px; }
+        /* Стеклянное окно для WhatsApp */
+        .glass-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(20, 10, 5, 0.7);
+            backdrop-filter: blur(8px);
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+        }
+        .glass-modal.active {
+            display: flex;
+        }
+        .glass-card {
+            background: rgba(255,250,245,0.85);
+            backdrop-filter: blur(15px);
+            border-radius: 30px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.6);
+            max-width: 350px;
+        }
+        .glass-card p {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #3d2c1e;
+        }
+        .glass-card .close-glass {
+            margin-top: 20px;
+            background: #d6c0b0;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        @media (max-width: 700px) {
+            .gallery-grid { grid-template-columns: 1fr; }
+            h1 { font-size: 3rem; }
+            .photo-circle { width: 160px; height: 160px; }
+            .container { padding: 25px 15px; }
+            .nav { font-size: 2rem; padding: 12px; }
+            .nav-left { left: 5px; } .nav-right { right: 5px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <h1>Ульяна Пунтус</h1>
+        <p class="subhead">Твой мастер маникюра</p>
+
+        <div class="photo-circle">
+            <img src="images/avatar.jpg" alt="Ульяна Пунтус" loading="lazy" />
+        </div>
+
+        <div class="about-text">
+            Я — творческий мастер маникюра. Обожаю сложные дизайны, нестандартные решения и безупречную форму. 
+            Каждая работа — маленькое искусство на ваших ногтях.
+        </div>
+
+        <div class="services">
+            <span class="service-btn">✨ Покрытие гель-лак</span>
+            <span class="service-btn">🌿 Наращивание</span>
+            <span class="service-btn">🎨 Дизайн</span>
+        </div>
+
+        <div class="filter-bar">
+            <button class="filter-btn active" data-filter="all">Все работы</button>
+            <button class="filter-btn" data-filter="coverage">Покрытие</button>
+            <button class="filter-btn" data-filter="extension">Наращивание</button>
+            <button class="filter-btn" data-filter="design">Дизайн</button>
+        </div>
+
+        <h2 class="gallery-title">Мои работы</h2>
+        <div id="galleryContainer">
+            <!-- Сюда загрузится gallery.html -->
+        </div>
+
+        <div class="contact">
+            <p style="font-weight: 700; font-size: 1.4rem;">Связь со мной</p>
+            <div class="social">
+                <a href="https://t.me/pipetkani" target="_blank">📱 Telegram</a>
+                <a href="#" id="whatsappLink">💬 WhatsApp</a>
+                <a href="https://www.instagram.com/gomel_naill?igsh=ajhhOG52aGNzaG04&utm_source=qr" target="_blank">📸 Instagram</a>
+            </div>
+            <p style="margin-top: 20px; font-size: 0.95rem; color: #7f5c45;">
+                Напишите – и я отвечу в течение часа
+            </p>
+        </div>
+
+        <div class="footer">
+            © 2025 Ульяна Пунтус · Сайт-портфолио<br>
+            <span id="visits">Загрузка...</span>
+        </div>
+    </div>
+
+    <!-- Модалка для фото -->
+    <div class="modal" id="photoModal">
+        <span class="close" id="modalClose">&times;</span>
+        <span class="nav nav-left" id="modalPrev">&#10094;</span>
+        <span class="nav nav-right" id="modalNext">&#10095;</span>
+        <img id="modalImage" src="" alt="Фото работы" />
+    </div>
+
+    <!-- Стеклянное окно WhatsApp -->
+    <div class="glass-modal" id="whatsappModal">
+        <div class="glass-card">
+            <p>💬 WhatsApp временно недоступен</p>
+            <p style="font-size: 0.95rem; color: #5c3e2e;">Скоро этот способ связи заработает. А пока напиши в Telegram или Instagram.</p>
+            <button class="close-glass" id="closeWhatsapp">Понятно</button>
+        </div>
+    </div>
+
+    <script>
+        // === ЗАГРУЗКА ГАЛЕРЕИ ===
+        fetch('gallery.html')
+            .then(res => res.text())
+            .then(html => {
+                document.getElementById('galleryContainer').innerHTML = html;
+                // После загрузки вешаем обработчики на элементы галереи
+                initGallery();
+            });
+
+        // === ФИЛЬТР ===
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                const filter = this.dataset.filter;
+                document.querySelectorAll('.gallery-item').forEach(item => {
+                    if (filter === 'all' || item.dataset.category === filter) {
+                        item.style.display = '';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // === МОДАЛКА ФОТО (с поддержкой свайпов) ===
+        function initGallery() {
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            const modal = document.getElementById('photoModal');
+            const modalImg = document.getElementById('modalImage');
+            const closeBtn = document.getElementById('modalClose');
+            const prevBtn = document.getElementById('modalPrev');
+            const nextBtn = document.getElementById('modalNext');
+
+            let currentImages = [];
+            let currentIndex = 0;
+
+            function openModal(block, index) {
+                const imgs = block.querySelectorAll('img');
+                currentImages = Array.from(imgs).map(img => img.src);
+                currentIndex = index;
+                modalImg.src = currentImages[currentIndex];
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeModal() {
+                modal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+
+            function prevImage() {
+                if (currentImages.length === 0) return;
+                currentIndex = (currentIndex - 1 + currentImages.length) % currentImages.length;
+                modalImg.src = currentImages[currentIndex];
+            }
+
+            function nextImage() {
+                if (currentImages.length === 0) return;
+                currentIndex = (currentIndex + 1) % currentImages.length;
+                modalImg.src = currentImages[currentIndex];
+            }
+
+            document.querySelectorAll('.gallery-item img').forEach(img => {
+                img.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const block = img.closest('.gallery-item');
+                    const allImgs = block.querySelectorAll('img');
+                    const indexInBlock = Array.from(allImgs).indexOf(img);
+                    openModal(block, indexInBlock);
+                });
+            });
+
+            closeBtn.addEventListener('click', closeModal);
+            modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+            prevBtn.addEventListener('click', (e) => { e.stopPropagation(); prevImage(); });
+            nextBtn.addEventListener('click', (e) => { e.stopPropagation(); nextImage(); });
+            document.addEventListener('keydown', (e) => {
+                if (!modal.classList.contains('active')) return;
+                if (e.key === 'ArrowLeft') prevImage();
+                if (e.key === 'ArrowRight') nextImage();
+                if (e.key === 'Escape') closeModal();
+            });
+
+            // Свайпы для мобильных
+            let touchStartX = 0;
+            modal.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, {passive: true});
+            modal.addEventListener('touchend', (e) => {
+                if (!modal.classList.contains('active')) return;
+                let touchEndX = e.changedTouches[0].screenX;
+                if (touchEndX < touchStartX - 50) nextImage();
+                if (touchEndX > touchStartX + 50) prevImage();
+            });
+        }
+
+        // === СТЕКЛЯННОЕ ОКНО WHATSAPP ===
+        document.getElementById('whatsappLink').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('whatsappModal').classList.add('active');
+        });
+        document.getElementById('closeWhatsapp').addEventListener('click', function() {
+            document.getElementById('whatsappModal').classList.remove('active');
+        });
+        document.getElementById('whatsappModal').addEventListener('click', function(e) {
+            if (e.target === this) this.classList.remove('active');
+        });
+
+        // === ПРОСТОЙ СЧЁТЧИК (опционально, используем бесплатный сервис) ===
+        // Замени 'your-unique-counter-id' на свой ID с https://visitorbadge.io/ или убери блок
+        // Пока заглушка:
+        document.getElementById('visits').innerHTML = 'Счётчик просмотров скоро будет';
+        // Если хочешь готовый – скажи, дам код.
+    </script>
+</body>
+</html>
